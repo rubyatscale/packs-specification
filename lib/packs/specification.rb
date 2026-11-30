@@ -1,7 +1,7 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'packs/specification/configuration'
+require "packs/specification/configuration"
 
 module Packs
   module Specification
@@ -17,8 +17,7 @@ module Packs
 
       sig { returns(Configuration) }
       def config
-        @config = T.let(@config, T.nilable(Configuration))
-        @config ||= Configuration.fetch
+        @config ||= T.let(Configuration.fetch, T.nilable(Configuration))
       end
 
       sig { void }
@@ -50,16 +49,18 @@ module Packs
 
       sig { returns(T::Hash[String, Pack]) }
       def packs_by_name
-        @packs_by_name = T.let(@packs_by_name, T.nilable(T::Hash[String, Pack]))
-        @packs_by_name ||= begin
-          all_packs = package_glob_patterns.map do |path|
-            Pack.from(path)
-          end
+        @packs_by_name ||= T.let(
+          begin
+            all_packs = package_glob_patterns.map do |path|
+              Pack.from(path)
+            end
 
-          # We want to match more specific paths first so for_file works correctly.
-          sorted_packages = all_packs.sort_by { |package| -package.name.length }
-          sorted_packages.to_h { |p| [p.name, p] }
-        end
+            # We want to match more specific paths first so for_file works correctly.
+            sorted_packages = all_packs.sort_by { |package| -package.name.length }
+            sorted_packages.to_h { |p| [p.name, p] }
+          end,
+          T.nilable(T::Hash[String, Pack])
+        )
       end
 
       sig { returns(T::Array[Pathname]) }

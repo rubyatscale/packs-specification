@@ -5,7 +5,7 @@ module FixtureHelper
   extend T::Sig
 
   sig { params(path: String, content: String).returns(String) }
-  def write_file(path, content = '')
+  def write_file(path, content = "")
     pathname = Pathname.pwd.join(path)
     FileUtils.mkdir_p(pathname.dirname)
     pathname.write(content)
@@ -22,7 +22,7 @@ module FixtureHelper
     pack_name,
     config = {}
   )
-    path = Pathname.pwd.join(pack_name).join('package.yml')
+    path = Pathname.pwd.join(pack_name).join("package.yml")
     write_file(path.to_s, YAML.dump(config))
   end
 

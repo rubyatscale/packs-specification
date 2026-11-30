@@ -5,12 +5,16 @@ module Packs
   module Specification
     class Configuration < T::Struct
       extend T::Sig
-      CONFIGURATION_PATHNAME = T.let(Pathname.new('packs.yml'), Pathname)
 
-      DEFAULT_PACK_PATHS = T.let([
-                                   'packs/*',
-                                   'packs/*/*'
-                                 ], T::Array[String])
+      CONFIGURATION_PATHNAME = T.let(Pathname.new("packs.yml"), Pathname)
+
+      DEFAULT_PACK_PATHS = T.let(
+        [
+          "packs/*",
+          "packs/*/*",
+        ],
+        T::Array[String]
+      )
 
       prop :pack_paths, T::Array[String]
 
@@ -25,7 +29,7 @@ module Packs
 
       sig { params(config_hash: T::Hash[T.untyped, T.untyped]).returns(T::Array[String]) }
       def self.pack_paths(config_hash)
-        specified_pack_paths = config_hash['pack_paths']
+        specified_pack_paths = config_hash["pack_paths"]
         if specified_pack_paths.nil?
           DEFAULT_PACK_PATHS.dup
         else
