@@ -1,8 +1,9 @@
+# typed: false
 # frozen_string_literal: true
 
-require 'fileutils'
-require 'tmpdir'
-require_relative 'fixture_helper'
+require "fileutils"
+require "tmpdir"
+require_relative "fixture_helper"
 
 RSpec.configure do |config|
   config.include FixtureHelper
@@ -18,7 +19,7 @@ RSpec.configure do |config|
       example.run
     else
       begin
-        prefix = [File.basename($0), Process.pid].join('-') # rubocop:disable Style/SpecialGlobalVars
+        prefix = [File.basename($0), Process.pid].join("-") # rubocop:disable Style/SpecialGlobalVars
         tmpdir = Dir.mktmpdir(prefix)
         Dir.chdir(tmpdir) do
           example.run

@@ -31,8 +31,8 @@ module Packs
 
       Pack.new(
         name: package_name,
-        path: path,
-        relative_path: relative_path
+        path:,
+        relative_path:
       )
     end
 
@@ -53,24 +53,24 @@ module Packs
     end
 
     sig { returns(T::Boolean) }
-    def is_gem? # rubocop:disable Naming/PredicateName
-      @is_gem ||= relative_path.glob('*.gemspec').any?
+    def is_gem?
+      @is_gem ||= relative_path.glob("*.gemspec").any?
     end
 
     sig { returns(T::Hash[T.untyped, T.untyped]) }
     def metadata
-      raw_hash['metadata'] || {}
+      raw_hash["metadata"] || {}
     end
 
     sig { returns(T::Array[Symbol]) }
     private def instance_variables_to_inspect = [:@name]
 
-    if RUBY_VERSION < '4'
+    if RUBY_VERSION < "4"
       sig { returns(String) }
       def inspect
         ivars = instance_variables_to_inspect.map do |ivar|
           "#{ivar}=#{instance_variable_get(ivar).inspect}"
-        end.join(', ')
+        end.join(", ")
         "#<#{self.class.name}:0x#{object_id.to_s(16)} #{ivars}>"
       end
     end
